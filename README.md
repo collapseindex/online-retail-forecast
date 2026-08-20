@@ -1,6 +1,6 @@
 # Online Retail II: Sales + Demand Forecast
 
-*A case study by [Alex Kwon](https://collapseindex.org). Status: intake.*
+*A case study by [Alex Kwon](https://collapseindex.org). Status: audit (M3).*
 
 Audit-first sales analysis and a backtested demand forecast of the
 Online Retail II dataset (UCI ML Repository #502, CC BY 4.0): every
@@ -18,8 +18,10 @@ Errors reported as MAE in pounds alongside MAPE, never one alone.
 
 - [x] SOW written before touching data (2026-08-20; dataset switched
       from Iowa liquor pre-data, discipline intact)
-- [ ] M1 intake: download hashed; rows, span, sheets, license recorded
-- [ ] M2 loaded to DuckDB; extracts built
+- [x] M1 intake: hashed, spans + license recorded ([INTAKE.md](INTAKE.md));
+      flag: **the two sheets overlap 2010-12-01 to 2010-12-09**
+- [x] M2 loaded: xlsx -> parquet (scripts/01_load.py); mixed-type Invoice
+      and Description columns cast at the door
 - [ ] M3 audit dry; target series frozen
 - [ ] M4 forecast backtested
 - [ ] M5 reports (REPORT.md, report.html, FINDINGS.md, notebook)
