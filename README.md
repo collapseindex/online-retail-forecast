@@ -1,32 +1,32 @@
-# Iowa Liquor Sales + Demand Forecast
+# Online Retail II: Sales + Demand Forecast
 
-*A case study by [Alex Kwon](https://collapseindex.org). Status: SOW
-stage; data not yet touched.*
+*A case study by [Alex Kwon](https://collapseindex.org). Status: intake.*
 
-Audit-first sales analysis and a backtested demand forecast of Iowa's
-public wholesale spirits purchase records (2012-present, tens of
-millions of rows), via the BigQuery public mirror
-`bigquery-public-data.iowa_liquor_sales.sales`.
+Audit-first sales analysis and a backtested demand forecast of the
+Online Retail II dataset (UCI ML Repository #502, CC BY 4.0): every
+transaction of a UK online giftware retailer, 2009-12-01 to 2011-12-09,
+~1.06M invoice lines.
 
-Honesty rules, committed before the data was opened (see the SOW):
+Honesty rules, committed in the SOW before the data was opened:
 baselines first; the train/test split date written down before fitting;
 seasonal-naive is the bar; if nothing beats it, that is the result.
-Errors reported as MAE in dollars alongside MAPE, never one alone.
+Holdout: the final 13 weeks (adapted from 52 at dataset-switch time,
+before any data was seen, because the series is only ~105 weeks).
+Errors reported as MAE in pounds alongside MAPE, never one alone.
 
 ## Status
 
-- [x] SOW written (internal repo) before touching data, 2026-08-20
-- [x] Checklist copied forward with time-series amendments
-- [ ] M1 intake: mirror freshness, license, schema (BigQuery console)
-- [ ] M2 extraction (sql/01_extracts.sql -> data/, gitignored)
-- [ ] M3 audit dry
+- [x] SOW written before touching data (2026-08-20; dataset switched
+      from Iowa liquor pre-data, discipline intact)
+- [ ] M1 intake: download hashed; rows, span, sheets, license recorded
+- [ ] M2 loaded to DuckDB; extracts built
+- [ ] M3 audit dry; target series frozen
 - [ ] M4 forecast backtested
 - [ ] M5 reports (REPORT.md, report.html, FINDINGS.md, notebook)
 - [ ] M6 close-out
 
-## Provenance note
+## Reproduce
 
-The State of Iowa's own Socrata endpoints for this dataset
-(data.iowa.gov, resource m3tr-qhgy) are dead as of 2026-08-20; the
-portal migrated and blocks automated access. The BigQuery mirror's
-freshness is therefore verified at M1, not assumed.
+Download `online+retail+ii.zip` from the
+[UCI repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+into `data/` (gitignored) and run the numbered scripts.
