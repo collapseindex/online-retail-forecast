@@ -87,35 +87,39 @@
   <header>
     <div class="eyebrow">Data analysis &middot; Sales &amp; demand forecasting case study</div>
     <h1>The Bar Was Seasonal-Naive</h1>
-    <p class="frame">Same audit methodology as the
+    <p class="frame">Same checklist as the
       <a href="https://collapseindex.org/case-studies/ecommerce.html">e-commerce</a>,
       <a href="https://collapseindex.org/case-studies/movielens.html">MovieLens</a>, and
-      <a href="https://collapseindex.org/case-studies/acnh.html">ACNH</a> cases, extended to
-      forecasting: the honesty rules were registered before the data was opened.</p>
-    <p class="kicker">An audit-first sales analysis and backtested demand forecast of
+      <a href="https://collapseindex.org/case-studies/acnh.html">ACNH</a> case studies,
+      extended to forecasting. The rules for judging the forecast were written down before
+      the data was opened, so they could not bend to fit the results.</p>
+    <p class="kicker">A sales analysis and revenue forecast of
       <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii">Online Retail II</a>
-      (UCI #502, CC BY 4.0): 1,067,371 invoice lines of a UK online giftware retailer,
-      2009&ndash;2011, by <b>Alex Kwon</b>. Verdict in one line: <b>nothing beat
-      seasonal-naive, and that is the finding, not a failure.</b></p>
+      (a public dataset: 1,067,371 order lines from a UK online gift retailer, 2009&ndash;2011),
+      with the data quality checked first, by <b>Alex Kwon</b>. Verdict in one line:
+      <b>the simplest honest method, &ldquo;predict the same week as last year,&rdquo; beat
+      every model we tried, and the report says so.</b></p>
   </header>
 
   <div class="tiles">
     <div class="tile"><div class="label">Net merch revenue</div><div class="value">&pound;18.42M</div>
       <div class="note">102 full weeks, after dispositions</div></div>
     <div class="tile"><div class="label">Best forecast</div><div class="value">20.0%</div>
-      <div class="note">MAPE, seasonal-naive; MAE &pound;52,948</div></div>
+      <div class="note">average weekly miss (&pound;52,948/week)</div></div>
     <div class="tile"><div class="label">Findings</div><div class="value">11</div>
       <div class="note bad">incl. a 9-day double-counted overlap</div></div>
-    <div class="tile"><div class="label">Split</div><div class="value">pre-reg</div>
-      <div class="note">train &lt; 2011-09-05, 13-wk holdout</div></div>
+    <div class="tile"><div class="label">Test design</div><div class="value">fixed first</div>
+      <div class="note">final 13 weeks hidden from all models</div></div>
   </div>
 
   <section>
     <h2>The series, and the one method that saw Christmas coming</h2>
-    <p>Weekly net merchandise revenue after the audit's dispositions. The shaded band is the
-      pre-registered 13-week holdout (Sep&ndash;Nov 2011); the dashed line is seasonal-naive:
-      literally &ldquo;this week last year.&rdquo; It tracks the Christmas ramp because last
-      year had one; every non-seasonal method missed it by 2x.</p>
+    <p>Weekly revenue from real product sales, after cleaning. The shaded band is the test
+      period: the final 13 weeks (Sep&ndash;Nov 2011), hidden from every forecasting method
+      and used only to grade them. The dashed line is the winning method,
+      <strong>&ldquo;predict this week will look like the same week last year&rdquo;</strong>
+      (the textbook name is seasonal-naive). It tracks the Christmas ramp because last year
+      had one; every method without a memory of last year missed the ramp by twice as much.</p>
     <div class="legend"><span class="act"><i></i>actual weekly net revenue</span>
       <span class="sn"><i></i>seasonal-naive forecast</span>
       <span class="hold"><i></i>holdout</span></div>
@@ -152,14 +156,14 @@
   </section>
 
   <section>
-    <h2>The backtest, scored as registered</h2>
-    <p>Split written down before any model existed. Seasonal Holt-Winters was infeasible
-      <em>by construction</em> (89 training weeks is less than two 52-week cycles), so the
-      ETS slot went to damped-trend Holt: hand-rolled, ~15 lines, grid-fit on training
-      one-step MAE only. A leakage guard asserts seasonal-naive's source weeks sit inside
-      training.</p>
+    <h2>How each method scored</h2>
+    <p>The test date was written down before any model existed, so no method could be tuned
+      to look good on the answer key. One planned model (a seasonal smoothing model) turned
+      out to be impossible to fit honestly: it needs at least two full years of training
+      data and only 89 weeks were available. Its slot went to a simpler trend model, and a
+      built-in check confirms no method ever saw the test weeks.</p>
     <div class="overflow"><table>
-      <thead><tr><th>Method</th><th class="num">MAE (&pound;)</th><th class="num">MAPE</th></tr></thead>
+      <thead><tr><th>Method</th><th class="num">Avg weekly miss (&pound;)</th><th class="num">Avg miss (%)</th></tr></thead>
       <tbody>
 <tr><td>seasonal-naive (this week last year)</td><td class="num"><b>52,948</b></td><td class="num"><b>20.0%</b></td></tr>
 <tr><td>moving average (last 4 weeks)</td><td class="num">114,202</td><td class="num">39.1%</td></tr>
@@ -167,49 +171,53 @@
 <tr><td>naive (last week)</td><td class="num">135,199</td><td class="num">47.2%</td></tr>
       </tbody>
     </table></div>
-    <p class="caveat">The lead not taken: seasonal-naive under-forecast the holdout total by
-      9.2% (&pound;3.22M vs &pound;3.55M actual): the year-over-year growth it cannot see. A
-      growth-scaled seasonal baseline would likely win, and is future work rather than a
-      post-hoc addition, because it was not pre-registered.</p>
+    <p class="caveat">The obvious next idea, deliberately not taken: the winner still
+      under-predicted the test period by 9.2% (&pound;3.22M vs &pound;3.55M actual), because
+      the business grew year over year and &ldquo;same as last year&rdquo; cannot see growth.
+      Adding a growth adjustment would probably win, but it was not part of the plan written
+      before the test, so it is listed as future work instead of being quietly added after
+      peeking at the answers.</p>
   </section>
 
   <section>
     <h2>The audit changed the number being forecast</h2>
-    <p>&ldquo;Weekly net revenue&rdquo; meant nothing until the audit decided what it
-      excluded. Every disposition is logged in
+    <p>&ldquo;Weekly revenue&rdquo; meant nothing until the cleanup decided what counts.
+      Every problem found, and what was done about it, is logged in
       <a href="https://github.com/collapseindex/online-retail-forecast/blob/main/FINDINGS.md">FINDINGS.md</a>
-      with the ids that prove it:</p>
+      with the row ids that prove it:</p>
     <div class="overflow"><table>
-      <thead><tr><th>Finding</th><th>Disposition</th></tr></thead>
+      <thead><tr><th>Problem found</th><th>What was done</th></tr></thead>
       <tbody>
-        <tr><td>The file's two sheets overlap nine days, byte-identically (22,523 rows, &pound;377k)</td><td>deduped losslessly</td></tr>
-        <tr><td>11,812 full-row duplicates inside the data (&pound;54k, 0.29% of revenue)</td><td>kept; dedup sensitivity column published</td></tr>
-        <tr><td>Six &ldquo;A&rdquo;-invoice bad-debt rows (&minus;&pound;147,614)</td><td>excluded: accounting, not commerce</td></tr>
-        <tr><td>3,393 zero-priced warehouse notes (&ldquo;damages&rdquo;, &ldquo;found&rdquo;, &ldquo;thrown away&rdquo;)</td><td>excluded from units</td></tr>
-        <tr><td>14 admin codes posing as products (AMAZONFEE, BANK CHARGES, TEST001&hellip;)</td><td>excluded by named blocklist</td></tr>
-        <tr><td>74,215- and 80,995-unit &ldquo;orders&rdquo;</td><td>fat-finger pairs, cancelled 12&ndash;16 min later; kept, self-cancelling</td></tr>
-        <tr><td>Console showed &ldquo;&#65533;&rdquo; in voucher names</td><td>byte-checked: valid &pound;; instrument artifact, not a finding</td></tr>
+        <tr><td>The file's two sheets repeat the same nine days of data, as exact copies (22,523 rows, &pound;377k)</td><td>removed the repeat; nothing lost</td></tr>
+        <tr><td>11,812 identical rows inside the data (&pound;54k, 0.29% of revenue): real repeat purchases or a glitch, the data cannot say</td><td>kept, with the numbers also published without them</td></tr>
+        <tr><td>Six accounting entries for unpaid debts (&minus;&pound;147,614) mixed in with sales</td><td>excluded: bookkeeping, not sales</td></tr>
+        <tr><td>3,393 warehouse notes (&ldquo;damages&rdquo;, &ldquo;found&rdquo;, &ldquo;thrown away&rdquo;) filed as if they were orders</td><td>excluded from unit counts</td></tr>
+        <tr><td>14 fee and adjustment codes posing as products (Amazon fees, bank charges, even a literal test product)</td><td>excluded, by a published list</td></tr>
+        <tr><td>The two largest &ldquo;orders&rdquo; ever (74,215 and 80,995 units)</td><td>typos, cancelled 12&ndash;16 minutes later; the purchase and the cancellation cancel out</td></tr>
+        <tr><td>Gift voucher names looked corrupted on screen</td><td>checked the raw data: it was fine; the display was wrong, not the file</td></tr>
       </tbody>
     </table></div>
   </section>
 
   <section>
     <h2>The business under the data</h2>
-    <p>UK is <strong>85.5%</strong> of net merchandise revenue (EIRE 3.2%, Netherlands 2.9%).
-      Merchandise returns run <strong>3.65% of gross</strong>. The catalog is a long tail:
-      the top 10 of 5,291 products carry only <strong>7.6%</strong> of revenue, so no single
-      product forecast matters much; the aggregate is the story. November&ndash;December
-      carries 21&ndash;24% of the year, and the peak week (2011-11-14) booked
+    <p>The UK is <strong>85.5%</strong> of product revenue (Ireland 3.2%, Netherlands 2.9%).
+      Returns run <strong>3.65%</strong> of sales. The catalog is a long tail: the top 10 of
+      5,291 products carry only <strong>7.6%</strong> of revenue, so no single product's
+      forecast matters much; the total is the story. November&ndash;December carries
+      21&ndash;24% of the year, and the biggest week (Nov 14, 2011) took in
       <strong>&pound;370,687</strong>.</p>
   </section>
 
   <section>
     <h2>What we cannot conclude</h2>
     <p><span class="chip crit">&#9888; limits</span></p>
-    <p>Annual seasonality rests on two Christmases (n=2 cycles): the peak's shape is
-      reliable, its amplitude is not. The final weeks are a ceiling: cancellations arriving
-      after 2011-12-09 do not exist in the file. The in-data duplicates are undecidable
-      (bounded at 0.29% either way). Nothing generalizes beyond this retailer.</p>
+    <p>The data holds only two Christmases, so the holiday pattern's shape is trustworthy
+      but its exact size is not. The last few weeks look slightly better than they really
+      were: any cancellations that arrived after the file ends are missing. Whether the
+      11,812 identical rows are real purchases or a glitch cannot be settled (either way the
+      difference is 0.29% of revenue). And none of this says anything about any other
+      business.</p>
   </section>
 
   <p class="foot">Analysis: Alex Kwon. Full workings, findings with ids, runnable SQL and
