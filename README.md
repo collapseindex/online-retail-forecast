@@ -34,9 +34,9 @@ Errors reported as MAE in pounds alongside MAPE, never one alone.
       2 cycles of 52). Scores: series/backtest_scores.csv
 - [x] M5 reports: [REPORT.md](REPORT.md) + [report.html](report.html)
       (page generated from the frozen CSVs by scripts/05_report_page.py);
-      runnable form is scripts/01-05 + sql/01-03 (SOW said "notebook";
-      the script pipeline is the same artifact for a local engagement,
-      logged as an SOW deviation at M6)
+      runnable form is scripts/01-05 + sql/01-03 + the narrative
+      notebook [online_retail_forecast.ipynb](online_retail_forecast.ipynb)
+      (built and cell-verified by scripts/build_notebook.py)
 - [ ] M6 close-out
 
 ## Reproduce
@@ -58,7 +58,8 @@ repo root).
 | [FINDINGS.md](FINDINGS.md) | Every finding with evidence, ids, and disposition |
 | [INTAKE.md](INTAKE.md) | Source, sha256, spans, flags raised at the door |
 | [sql/](sql/) | Runnable DuckDB form: views, audit sweeps, frozen series |
-| [scripts/](scripts/) | The pipeline: load, audit (+Phase QA), series, backtest, page build |
+| [online_retail_forecast.ipynb](online_retail_forecast.ipynb) | The narrative walkthrough: audit, frozen series, backtest, verdict |
+| [scripts/](scripts/) | The pipeline: load, audit (+Phase QA), series, backtest, page build, notebook build |
 | [series/](series/) | Frozen weekly series, per-week backtest, scores |
 
 ## AI disclosure
