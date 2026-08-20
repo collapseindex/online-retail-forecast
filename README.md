@@ -1,6 +1,6 @@
 # Online Retail II: Sales + Demand Forecast
 
-*A case study by [Alex Kwon](https://collapseindex.org). Status: forecast (M4).*
+*A case study by [Alex Kwon](https://collapseindex.org). Status: reports (M5).*
 
 Audit-first sales analysis and a backtested demand forecast of the
 Online Retail II dataset (UCI ML Repository #502, CC BY 4.0): every
@@ -26,7 +26,12 @@ Errors reported as MAE in pounds alongside MAPE, never one alone.
       target series frozen at [series/weekly_net_revenue.csv](series/weekly_net_revenue.csv)
       (102 full weeks, 2009-12-07 .. 2011-11-28, GBP 18,416,294 net merchandise revenue);
       **pre-registered split: train < 2011-09-05, holdout = final 13 weeks**
-- [ ] M4 forecast backtested
+- [x] M4 forecast backtested (scripts/04_forecast.py): **seasonal-naive
+      wins** (MAE GBP 52,948, MAPE 20.0%); moving-avg, damped-trend Holt,
+      and naive all lose badly to the Christmas ramp (39-47% MAPE).
+      Nothing beat the bar; per the SOW, that is the result. Seasonal
+      Holt-Winters was infeasible by construction (89 training weeks <
+      2 cycles of 52). Scores: series/backtest_scores.csv
 - [ ] M5 reports (REPORT.md, report.html, FINDINGS.md, notebook)
 - [ ] M6 close-out
 
@@ -34,4 +39,8 @@ Errors reported as MAE in pounds alongside MAPE, never one alone.
 
 Download `online+retail+ii.zip` from the
 [UCI repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
-into `data/` (gitignored) and run the numbered scripts.
+into `data/` (gitignored), then run the numbered scripts
+(`scripts/01_load.py` .. `04_forecast.py`). The SQL behind the audit and
+the frozen series is also runnable directly: `sql/01_views.sql`,
+`sql/02_audit_sweeps.sql`, `sql/03_weekly_series.sql` (DuckDB, from the
+repo root).

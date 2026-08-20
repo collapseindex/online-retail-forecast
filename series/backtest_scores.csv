@@ -1,0 +1,5 @@
+method,MAE_gbp,MAPE_pct
+seasonal_naive,52947.69,20.0
+moving_avg_4,114202.43,39.14
+holt_damped,128101.48,44.37
+naive,135198.97,47.2
