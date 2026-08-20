@@ -1,6 +1,6 @@
 # Online Retail II: Sales + Demand Forecast
 
-*A case study by [Alex Kwon](https://collapseindex.org). Status: reports (M5).*
+*A case study by [Alex Kwon](https://collapseindex.org). Status: close-out (M6).*
 
 Audit-first sales analysis and a backtested demand forecast of the
 Online Retail II dataset (UCI ML Repository #502, CC BY 4.0): every
@@ -32,7 +32,11 @@ Errors reported as MAE in pounds alongside MAPE, never one alone.
       Nothing beat the bar; per the SOW, that is the result. Seasonal
       Holt-Winters was infeasible by construction (89 training weeks <
       2 cycles of 52). Scores: series/backtest_scores.csv
-- [ ] M5 reports (REPORT.md, report.html, FINDINGS.md, notebook)
+- [x] M5 reports: [REPORT.md](REPORT.md) + [report.html](report.html)
+      (page generated from the frozen CSVs by scripts/05_report_page.py);
+      runnable form is scripts/01-05 + sql/01-03 (SOW said "notebook";
+      the script pipeline is the same artifact for a local engagement,
+      logged as an SOW deviation at M6)
 - [ ] M6 close-out
 
 ## Reproduce
@@ -44,3 +48,36 @@ into `data/` (gitignored), then run the numbered scripts
 the frozen series is also runnable directly: `sql/01_views.sql`,
 `sql/02_audit_sweeps.sql`, `sql/03_weekly_series.sql` (DuckDB, from the
 repo root).
+
+## Structure
+
+| file | what it is |
+|---|---|
+| [REPORT.md](REPORT.md) | The deliverable: memo register, pre-registered backtest, dispositions |
+| [report.html](report.html) | The same report as a presentable page: series chart, tiles, dark mode |
+| [FINDINGS.md](FINDINGS.md) | Every finding with evidence, ids, and disposition |
+| [INTAKE.md](INTAKE.md) | Source, sha256, spans, flags raised at the door |
+| [sql/](sql/) | Runnable DuckDB form: views, audit sweeps, frozen series |
+| [scripts/](scripts/) | The pipeline: load, audit (+Phase QA), series, backtest, page build |
+| [series/](series/) | Frozen weekly series, per-week backtest, scores |
+
+## AI disclosure
+
+Implementation was **AI-assisted**: the queries, working code, and report
+drafts were produced with an LLM in the loop. The **methodology and
+validation framework predate the assistant** and come from the author's
+prior research ([dinostomp](https://github.com/collapseindex/dinostomp)
+and the audit checklists behind the earlier case studies). Verification
+does not rest on anyone's word, human or machine: every number in the
+reports is recomputed from the raw data by the runnable code in this
+repository.
+
+## License
+
+Code (SQL, scripts) is **Apache-2.0** ([LICENSE](LICENSE)). The written
+reports and figures (REPORT.md, report.html, FINDINGS.md, this README)
+are **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, the
+same license as my papers: reuse with attribution ("The Bar Was
+Seasonal-Naive", Alex Kwon,
+github.com/collapseindex/online-retail-forecast).
+

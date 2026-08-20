@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference this case study, please cite it as below."
+title: "The Bar Was Seasonal-Naive: an audit-first sales analysis and demand forecast of Online Retail II"
+abstract: "Audit-first analysis of Online Retail II (UCI 502): a nine-day byte-identical sheet overlap, admin codes posing as products, and warehouse write-offs in the sales table, then a pre-registered backtest in which nothing beats seasonal-naive (MAE GBP 52,948, MAPE 20.0% on a 13-week Christmas-ramp holdout), published as the finding."
+authors:
+  - family-names: "Kwon"
+    given-names: "Alex"
+    email: "ask@collapseindex.org"
+    website: "https://collapseindex.org"
+date-released: "2026-08-20"
+url: "https://collapseindex.org/#case-studies"
+repository-code: "https://github.com/collapseindex/online-retail-forecast"
+type: software
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - data quality
+  - demand forecasting
+  - backtesting
+  - case study
